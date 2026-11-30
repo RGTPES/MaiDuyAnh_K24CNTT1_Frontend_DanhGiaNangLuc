@@ -72,6 +72,78 @@ body,
   background-color: #a93226;
 }
 
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.search-input {
+  flex: 1 1 240px;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #1f2937;
+}
+
+.category-filter,
+.status-filter {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #1f2937;
+  min-width: 160px;
+}
+
+.search-input:focus,
+.category-filter:focus,
+.status-filter:focus {
+  outline: none;
+  border-color: #c0392b;
+  box-shadow: 0 0 0 2px rgba(192, 57, 43, 0.18);
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.page-prev,
+.page-next {
+  background: #fff;
+  color: #374151;
+  border: 1px solid #d1d5db;
+  padding: 0.45rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.page-prev:hover:not(:disabled),
+.page-next:hover:not(:disabled) {
+  background: #f3f4f6;
+}
+
+.page-prev:disabled,
+.page-next:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-current {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+}
+
 .table-wrapper {
   background: #fff;
   border-radius: 8px;
@@ -405,6 +477,17 @@ button.delete-button:hover {
   .main-header {
     flex-wrap: wrap;
     gap: 0.75rem;
+  }
+
+  .filter-bar {
+    flex-direction: column;
+  }
+
+  .search-input,
+  .category-filter,
+  .status-filter {
+    width: 100%;
+    min-width: 0;
   }
 
   .product-form {

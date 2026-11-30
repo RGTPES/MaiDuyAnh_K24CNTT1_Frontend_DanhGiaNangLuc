@@ -6,7 +6,7 @@ export default function ProductRow({ product, onEdit, onDelete }) {
   const catLabel = categoryNames[category] || category;
 
   return (
-    <tr className="product-row" data-id={product.id}>
+    <tr className="product-row" data-testid="product-row" data-id={product.id}>
       <td data-label="Tên">{name}</td>
       <td data-label="SKU">{sku}</td>
       <td data-label="Danh mục">{catLabel}</td>
@@ -15,13 +15,28 @@ export default function ProductRow({ product, onEdit, onDelete }) {
         {stock === 0 ? <span className="stock-out">Cháy hàng</span> : stock}
       </td>
       <td data-label="Trạng thái">
-        <span className={status === "active" ? "status-active" : "status-inactive"}>
+        <span
+          data-testid="product-status"
+          className={status === "active" ? "status-active" : "status-inactive"}
+        >
           {status === "active" ? "Đang bày bán" : "Tạm ngưng bán"}
         </span>
       </td>
       <td data-label="Thao tác">
-        <button className="edit-button" onClick={() => onEdit(product.id)}>Sửa</button>
-        <button className="delete-button" onClick={() => onDelete(product.id)}>Xoá</button>
+        <button
+          className="edit-button"
+          data-testid="edit-button"
+          onClick={() => onEdit && onEdit(product.id)}
+        >
+          Sửa
+        </button>
+        <button
+          className="delete-button"
+          data-testid="delete-button"
+          onClick={() => onDelete && onDelete(product.id)}
+        >
+          Xoá
+        </button>
       </td>
     </tr>
   );
